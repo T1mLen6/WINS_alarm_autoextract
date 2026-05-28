@@ -2,7 +2,7 @@ import pandas as pd
 from datetime import datetime, timedelta
 
 # Load your spreadsheet (change filename as needed)
-file_path = r"C:\Users\Letian.Leng\Downloads\Alarm Status (1).xlsx"   # or .csv
+file_path = r"C:\Users\Letian.Leng\Downloads\Alarm Status (15).xlsx"   # or .csv
 df = pd.read_excel(file_path)
 
 # Convert Alarm Time column to datetime
@@ -17,6 +17,10 @@ current_hour = now.replace(minute=0, second=0, microsecond=0)
 # End = previous hour mark, Start = two hours ago mark
 window_end = current_hour    
 window_start = current_hour - timedelta(hours=1)  
+
+print("current_hour:", current_hour)
+print("window_start:", window_start)
+print("window_end:", window_end)
 
 # Filter conditions:
 # 1. Alarm Description contains "205" or "206"
